@@ -252,6 +252,15 @@ hl.window_rule({
     move = slots_dp2.top_right.move,
 })
 
+-- Float NVIDIA Nsight Systems on workspace 21 (DP-1, third monitor)
+hl.window_rule({
+    match = {
+        class = "^(nsys-ui.*)$",
+    },
+    workspace = "21 silent",
+    float = true,
+})
+
 ------------------------------------------------------------
 -- Layer rules
 ------------------------------------------------------------
