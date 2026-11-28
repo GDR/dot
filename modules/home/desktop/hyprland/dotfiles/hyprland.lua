@@ -245,7 +245,6 @@ hl.window_rule({
 hl.window_rule({
     match = {
         class = "^(tracy)$",
-        title = "^(Tracy Profiler.*)$",
     },
     workspace = "11 silent",
     float = true,
