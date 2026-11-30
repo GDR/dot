@@ -37,6 +37,7 @@
       home.ai-tools.agentic.enable = true;
       home.ai-tools.chatgpt.enable = true;
       home.ai-tools.codex.enable = true;
+      home.ai-tools.opencode.enable = true;
       home.browsers.enable = true;
       home.browsers.vivaldi.enable = true;
       home.cli.enable = true;
