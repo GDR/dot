@@ -78,7 +78,7 @@ hl.config({
         kb_layout = "us,ru",
         kb_options = "grp:alt_space_toggle,caps:hyper",
 
-        follow_mouse = 1,
+        follow_mouse = 0,
         touchpad = {
             natural_scroll = false,
         },
