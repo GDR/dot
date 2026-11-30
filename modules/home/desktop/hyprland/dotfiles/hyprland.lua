@@ -232,7 +232,7 @@ local slots_dp2 = {
 -- Pin Americas to bottom-right slot (D) on workspace 11 (DP-2)
 hl.window_rule({
     match = {
-        class = "^(steam_proton)$",
+        class = "^(victory.exe)$",
         title = "^(Americas.*)$",
     },
     workspace = "11 silent",
