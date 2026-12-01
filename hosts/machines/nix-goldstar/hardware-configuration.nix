@@ -29,7 +29,10 @@
     "sd_mod"
   ];
   boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ "kvm-amd" ];
+  boot.kernelModules = [
+    "kvm-amd"
+    "ntsync"
+  ];
   boot.kernelParams = [
     "pcie_port_pm=off"
     "pcie_aspm.policy=performance"
@@ -42,6 +45,13 @@
     "vm.max_map_count" = 2147483642;
     "kernel.perf_event_paranoid" = 1;
   };
+
+  powerManagement.cpuFreqGovernor = "performance";
+
+  systemd.tmpfiles.rules = [
+    "w /sys/bus/platform/drivers/amd_x3d_vcache/AMDI0101:00/amd_x3d_mode - - - - cache"
+    "w /sys/kernel/mm/transparent_hugepage/enabled - - - - always"
+  ];
 
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/283e83d6-1d05-4acc-abdf-7344488f84d4";
