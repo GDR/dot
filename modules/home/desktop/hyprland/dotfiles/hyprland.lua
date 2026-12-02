@@ -7,6 +7,9 @@
 local config_home = os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")
 local theme = dofile(config_home .. "/hypr-theme.lua")
 
+-- Feature toggles
+local enable_transparency = true
+
 ------------------------------------------------------------
 -- Monitors
 ------------------------------------------------------------
@@ -140,7 +143,7 @@ hl.config({
         rounding = 8,
 
         blur = {
-            enabled = true,
+            enabled = enable_transparency,
             variant = 0, -- kawase by default; toggled to acrylic (8) while Rofi is open
             size = 10,
             passes = 1,
@@ -265,28 +268,30 @@ hl.window_rule({
 -- Layer rules
 ------------------------------------------------------------
 
--- Frosted-glass blur behind SwayNC control center and notification popups
-hl.layer_rule({
-    name = "swaync-control-center-blur",
-    match = { namespace = "^swaync-control-center$" },
-    blur = true,
-    ignore_alpha = 0.2,
-})
+if enable_transparency then
+    -- Frosted-glass blur behind SwayNC control center and notification popups
+    hl.layer_rule({
+        name = "swaync-control-center-blur",
+        match = { namespace = "^swaync-control-center$" },
+        blur = true,
+        ignore_alpha = 0.2,
+    })
 
-hl.layer_rule({
-    name = "swaync-notification-blur",
-    match = { namespace = "^swaync-notification-window$" },
-    blur = true,
-    ignore_alpha = 0.2,
-})
+    hl.layer_rule({
+        name = "swaync-notification-blur",
+        match = { namespace = "^swaync-notification-window$" },
+        blur = true,
+        ignore_alpha = 0.2,
+    })
 
--- Liquid-glass (acrylic) blur behind Rofi launcher
-hl.layer_rule({
-    name = "rofi-blur",
-    match = { namespace = "^rofi$" },
-    blur = true,
-    ignore_alpha = 0.1,
-})
+    -- Liquid-glass (acrylic) blur behind Rofi launcher
+    hl.layer_rule({
+        name = "rofi-blur",
+        match = { namespace = "^rofi$" },
+        blur = true,
+        ignore_alpha = 0.1,
+    })
+end
 
 -- Disable compositor pop-in animation on drag-landing hint (animates internally)
 hl.layer_rule({
@@ -295,52 +300,54 @@ hl.layer_rule({
     no_anim = true,
 })
 
--- Scope native acrylic blur to Rofi's lifetime so other layers/windows keep lightweight kawase
-local function set_rofi_acrylic(active)
-    if active then
-        hl.config({
-            decoration = {
-                blur = {
-                    variant = 0, -- acrylic
-                    size = 4,
-                    passes = 4,
-                    vibrancy = 0.45,
-                    vibrancy_darkness = 0.2,
-                    contrast = 0.95,
-                    brightness = 0.62,
-                    noise = 0.018,
+if enable_transparency then
+    -- Scope native acrylic blur to Rofi's lifetime so other layers/windows keep lightweight kawase
+    local function set_rofi_acrylic(active)
+        if active then
+            hl.config({
+                decoration = {
+                    blur = {
+                        variant = 0, -- acrylic
+                        size = 4,
+                        passes = 4,
+                        vibrancy = 0.45,
+                        vibrancy_darkness = 0.2,
+                        contrast = 0.95,
+                        brightness = 0.62,
+                        noise = 0.018,
+                    },
                 },
-            },
-        })
-    else
-        hl.config({
-            decoration = {
-                blur = {
-                    variant = 0, -- kawase
-                    size = 4,
-                    passes = 4,
-                    vibrancy = 0.1696,
-                    vibrancy_darkness = 0.0,
-                    contrast = 0.8916,
-                    brightness = 1.0,
-                    noise = 0.0117,
+            })
+        else
+            hl.config({
+                decoration = {
+                    blur = {
+                        variant = 0, -- kawase
+                        size = 4,
+                        passes = 4,
+                        vibrancy = 0.1696,
+                        vibrancy_darkness = 0.0,
+                        contrast = 0.8916,
+                        brightness = 1.0,
+                        noise = 0.0117,
+                    },
                 },
-            },
-        })
+            })
+        end
     end
+
+    hl.on("layer.opened", function(layer)
+        if layer and layer.namespace == "rofi" then
+            set_rofi_acrylic(true)
+        end
+    end)
+
+    hl.on("layer.closed", function(layer)
+        if layer and layer.namespace == "rofi" then
+            set_rofi_acrylic(false)
+        end
+    end)
 end
-
-hl.on("layer.opened", function(layer)
-    if layer and layer.namespace == "rofi" then
-        set_rofi_acrylic(true)
-    end
-end)
-
-hl.on("layer.closed", function(layer)
-    if layer and layer.namespace == "rofi" then
-        set_rofi_acrylic(false)
-    end
-end)
 
 ------------------------------------------------------------
 -- Key bindings
