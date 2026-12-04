@@ -104,6 +104,7 @@
   };
 
   modules.system.linux = {
+    controllers.flydigi.enable = true;
     graphics.nvidia = {
       enable = true;
       open = true;
