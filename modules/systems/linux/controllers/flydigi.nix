@@ -94,7 +94,7 @@ lib.my.mkSystemModuleV2 args {
             up)
               docker compose up -d "$@"
               echo "Flydigi Windows VM running: http://localhost:8006"
-              echo "Shared folder (\\\\host.lan\\Data): $vm_dir/shared"
+              printf 'Shared folder (%s): %s/shared\n' '\\host.lan\Data' "$vm_dir"
               ;;
             down|stop|restart|ps)
               docker compose "$cmd" "$@"
