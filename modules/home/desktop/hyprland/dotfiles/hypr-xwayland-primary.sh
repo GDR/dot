@@ -5,7 +5,7 @@
 # Usage: hypr-xwayland-primary.sh [OUTPUT] [MAX_ATTEMPTS] [SLEEP_SECS]
 set -eu
 
-OUTPUT="${1:-DP-3}"
+OUTPUT="${1:-DP-4}"
 MAX_ATTEMPTS="${2:-30}"
 SLEEP_SECS="${3:-0.5}"
 

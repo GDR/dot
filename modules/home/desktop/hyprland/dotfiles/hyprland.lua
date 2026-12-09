@@ -50,9 +50,9 @@ hl.monitor({
 -- Per-monitor workspace blocks (10 workspaces per screen, keyed by name so DRM order can't shift them)
 local monitor_order = { primary_monitor, top_monitor, bottom_monitor }
 local monitor_offsets = {
-    [primary_monitor] = 0,  -- DP-3: 1..10
-    [top_monitor]     = 10, -- DP-2: 11..20
-    [bottom_monitor]  = 20, -- DP-1: 21..30
+    [primary_monitor] = 0,  -- DP-4: 1..10
+    [top_monitor]     = 10, -- DP-3: 11..20
+    [bottom_monitor]  = 20, -- DP-2: 21..30
 }
 
 for _, mon in ipairs(monitor_order) do
@@ -67,9 +67,9 @@ for _, mon in ipairs(monitor_order) do
 end
 
 hl.workspace_rule({
-    workspace = "11", -- slot 1 on DP-2
+    workspace = "11", -- slot 1 on DP-3
     monitor = top_monitor,
-    gaps_out = { top = 20, right = 1930, bottom = 20, left = 20 }, -- reserves right half of 3840px DP-2 for floating slots
+    gaps_out = { top = 20, right = 1930, bottom = 20, left = 20 }, -- reserves right half of 3840px DP-3 for floating slots
 })
 
 ------------------------------------------------------------
@@ -225,14 +225,14 @@ hl.window_rule({
     float = true,
 })
 
--- Right-half floating slots on workspace 11 (DP-2, 3840x2160, bottom Waybar reserves 56px)
+-- Right-half floating slots on workspace 11 (DP-3, 3840x2160, bottom Waybar reserves 56px)
 -- Matches 2x2 tiled grid: gaps_in=10 (20px inner), gaps_out=20, border_size=2
 local slots_dp2 = {
     top_right    = { size = "1886 1018", move = "1932 22" },   -- B
     bottom_right = { size = "1886 1018", move = "1932 1064" }, -- D
 }
 
--- Pin Americas to bottom-right slot (D) on workspace 11 (DP-2)
+-- Pin Americas to bottom-right slot (D) on workspace 11 (DP-3)
 hl.window_rule({
     match = {
         class = "^(victory.exe)$",
@@ -244,7 +244,7 @@ hl.window_rule({
     move = slots_dp2.bottom_right.move,
 })
 
--- Pin Tracy Profiler to top-right slot (B) on workspace 11 (DP-2)
+-- Pin Tracy Profiler to top-right slot (B) on workspace 11 (DP-3)
 hl.window_rule({
     match = {
         class = "^(tracy)$",
@@ -255,7 +255,7 @@ hl.window_rule({
     move = slots_dp2.top_right.move,
 })
 
--- Float NVIDIA Nsight Systems on workspace 21 (DP-1, third monitor)
+-- Float NVIDIA Nsight Systems on workspace 21 (DP-2, third monitor)
 hl.window_rule({
     match = {
         class = "^(nsys-ui.*)$",
@@ -435,7 +435,7 @@ end)
 
 -- Switch focus between screens (Caps = MOD3 via caps:hyper):
 --   Caps+Tab / Caps+Shift+Tab cycle monitors forward/backward.
---   Caps+1/2/3 jumps directly to monitor 1/2/3 (1 = main DP-3, 2 = top DP-2, 3 = side DP-1);
+--   Caps+1/2/3 jumps directly to monitor 1/2/3 (1 = main DP-4, 2 = top DP-3, 3 = side DP-2);
 --   Caps+Shift+1/2/3 moves focused window there.
 local function cycle_monitor(step)
     local active = hl.get_active_monitor()
@@ -556,7 +556,7 @@ hl.on("hyprland.start", function()
     -- Set XWayland primary monitor so Wine/Proton/X11 games default to the 170 Hz display
     hl.exec_cmd(xwayland_primary .. " " .. primary_monitor)
 
-    -- Focus the main 170 Hz monitor on startup (DRM enumerates DP-1 as ID 0 first)
+    -- Focus the main 170 Hz monitor on startup (DRM enumerates DP-2 as ID 0 first)
     if hl.get_monitor(primary_monitor) then
         hl.dispatch(hl.dsp.focus({ monitor = primary_monitor }))
     end
