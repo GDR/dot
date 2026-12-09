@@ -50,6 +50,7 @@
         services.enable = true;
         utils.enable = true;
         widgets.enable = true;
+        widgets.waybar.dotfilesLive = true;
       };
       home.downloads.enable = true;
       home.editors.neovim.enable = true;
