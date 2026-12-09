@@ -40,6 +40,7 @@
   boot.extraModulePackages = [ ];
   boot.extraModprobeConfig = ''
     options nvidia NVreg_RestrictProfilingToAdminUsers=0
+    softdep nvidia_drm pre: amdgpu
   '';
   boot.kernel.sysctl = {
     "vm.max_map_count" = 2147483642;
