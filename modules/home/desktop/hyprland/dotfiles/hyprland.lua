@@ -16,7 +16,7 @@ local enable_transparency = true
 
 -- Top 144 Hz (10-bit)
 -- P275MV MAX: 1600 nit peak brightness
-local top_monitor = "DP-2"
+local top_monitor = "DP-3"
 hl.monitor({
     output = top_monitor,
     mode = "3840x2160@144",
@@ -27,7 +27,7 @@ hl.monitor({
 
 -- Middle 170 Hz (10-bit)
 -- P275MV MAX: 1600 nit peak brightness
-local primary_monitor = "DP-3"
+local primary_monitor = "DP-4"
 hl.monitor({
     output = primary_monitor,
     mode = "3840x2160@170",
@@ -37,7 +37,7 @@ hl.monitor({
 })
 
 -- Bottom 60 Hz LG (10-bit, rotated)
-local bottom_monitor = "DP-1"
+local bottom_monitor = "DP-2"
 hl.monitor({
     output = bottom_monitor,
     mode = "3840x2160@60",
