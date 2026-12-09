@@ -3,13 +3,13 @@
         "include": [
             "~/.config/waybar/base.jsonc"
         ],
-        "output": "DP-3"
+        "output": "DP-4"
     },
     {
         "include": [
             "~/.config/waybar/base.jsonc"
         ],
-        "output": "DP-2",
+        "output": "DP-3",
         "position": "bottom",
         "margin-top": 0,
         "margin-bottom": 20
@@ -18,11 +18,11 @@
         "include": [
             "~/.config/waybar/base.jsonc"
         ],
-        "output": "DP-1"
+        "output": "DP-2"
     },
     {
-        "name": "focus-glow-dp3",
-        "output": "DP-3",
+        "name": "focus-glow-dp4",
+        "output": "DP-4",
         "position": "top",
         "mode": "overlay",
         "layer": "overlay",
@@ -31,6 +31,28 @@
         "gtk-layer-shell": true,
         "reload_style_on_change": true,
         "margin-top": -56,
+        "height": 150,
+        "modules-center": [
+            "custom/focus-glow#dp4"
+        ],
+        "custom/focus-glow#dp4": {
+            "exec": "sh -c 'f=\"${XDG_RUNTIME_DIR:-/tmp}/waybar-focus-glow\"; [ -f \"$f\" ] && read state mon < \"$f\" || { state=idle; mon=; }; h=$(date +%H); if [ \"$h\" -ge 7 ] && [ \"$h\" -lt 20 ]; then mode=day; else mode=night; fi; if [ \"$mon\" = \"DP-4\" ] && [ \"$state\" = \"active\" ]; then cls=active; elif [ \"$mon\" = \"DP-4\" ] && [ \"$state\" = \"decay\" ]; then cls=decay; else cls=unfocused; fi; echo \"{\\\"text\\\":\\\" \\\",\\\"class\\\":[\\\"$cls\\\",\\\"$mode\\\"]}\"'",
+            "return-type": "json",
+            "signal": 10,
+            "tooltip": false
+        }
+    },
+    {
+        "name": "focus-glow-dp3",
+        "output": "DP-3",
+        "position": "bottom",
+        "mode": "overlay",
+        "layer": "overlay",
+        "exclusive": false,
+        "passthrough": true,
+        "gtk-layer-shell": true,
+        "reload_style_on_change": true,
+        "margin-bottom": -56,
         "height": 150,
         "modules-center": [
             "custom/focus-glow#dp3"
@@ -45,28 +67,6 @@
     {
         "name": "focus-glow-dp2",
         "output": "DP-2",
-        "position": "bottom",
-        "mode": "overlay",
-        "layer": "overlay",
-        "exclusive": false,
-        "passthrough": true,
-        "gtk-layer-shell": true,
-        "reload_style_on_change": true,
-        "margin-bottom": -56,
-        "height": 150,
-        "modules-center": [
-            "custom/focus-glow#dp2"
-        ],
-        "custom/focus-glow#dp2": {
-            "exec": "sh -c 'f=\"${XDG_RUNTIME_DIR:-/tmp}/waybar-focus-glow\"; [ -f \"$f\" ] && read state mon < \"$f\" || { state=idle; mon=; }; h=$(date +%H); if [ \"$h\" -ge 7 ] && [ \"$h\" -lt 20 ]; then mode=day; else mode=night; fi; if [ \"$mon\" = \"DP-2\" ] && [ \"$state\" = \"active\" ]; then cls=active; elif [ \"$mon\" = \"DP-2\" ] && [ \"$state\" = \"decay\" ]; then cls=decay; else cls=unfocused; fi; echo \"{\\\"text\\\":\\\" \\\",\\\"class\\\":[\\\"$cls\\\",\\\"$mode\\\"]}\"'",
-            "return-type": "json",
-            "signal": 10,
-            "tooltip": false
-        }
-    },
-    {
-        "name": "focus-glow-dp1",
-        "output": "DP-1",
         "position": "top",
         "mode": "overlay",
         "layer": "overlay",
@@ -77,10 +77,10 @@
         "margin-top": -56,
         "height": 136,
         "modules-center": [
-            "custom/focus-glow#dp1"
+            "custom/focus-glow#dp2"
         ],
-        "custom/focus-glow#dp1": {
-            "exec": "sh -c 'f=\"${XDG_RUNTIME_DIR:-/tmp}/waybar-focus-glow\"; [ -f \"$f\" ] && read state mon < \"$f\" || { state=idle; mon=; }; h=$(date +%H); if [ \"$h\" -ge 7 ] && [ \"$h\" -lt 20 ]; then mode=day; else mode=night; fi; if [ \"$mon\" = \"DP-1\" ] && [ \"$state\" = \"active\" ]; then cls=active; elif [ \"$mon\" = \"DP-1\" ] && [ \"$state\" = \"decay\" ]; then cls=decay; else cls=unfocused; fi; echo \"{\\\"text\\\":\\\" \\\",\\\"class\\\":[\\\"$cls\\\",\\\"$mode\\\"]}\"'",
+        "custom/focus-glow#dp2": {
+            "exec": "sh -c 'f=\"${XDG_RUNTIME_DIR:-/tmp}/waybar-focus-glow\"; [ -f \"$f\" ] && read state mon < \"$f\" || { state=idle; mon=; }; h=$(date +%H); if [ \"$h\" -ge 7 ] && [ \"$h\" -lt 20 ]; then mode=day; else mode=night; fi; if [ \"$mon\" = \"DP-2\" ] && [ \"$state\" = \"active\" ]; then cls=active; elif [ \"$mon\" = \"DP-2\" ] && [ \"$state\" = \"decay\" ]; then cls=decay; else cls=unfocused; fi; echo \"{\\\"text\\\":\\\" \\\",\\\"class\\\":[\\\"$cls\\\",\\\"$mode\\\"]}\"'",
             "return-type": "json",
             "signal": 10,
             "tooltip": false

@@ -308,12 +308,12 @@ tooltip label {
 }
 
 /* Focused monitor dual-lobe plasma wave glow (unique per-monitor overlay bars) */
+window#waybar.focus-glow-dp4,
+window#waybar.focus-glow-dp4 *,
 window#waybar.focus-glow-dp3,
 window#waybar.focus-glow-dp3 *,
 window#waybar.focus-glow-dp2,
-window#waybar.focus-glow-dp2 *,
-window#waybar.focus-glow-dp1,
-window#waybar.focus-glow-dp1 * {
+window#waybar.focus-glow-dp2 * {
     padding: 0px;
     margin: 0px;
     border: none;
@@ -321,9 +321,9 @@ window#waybar.focus-glow-dp1 * {
 }
 
 /* Shared base for all 3 unique monitor glow instances (unfocused = fast 0.2s fade-out) */
+#custom-focus-glow.dp4,
 #custom-focus-glow.dp3,
-#custom-focus-glow.dp2,
-#custom-focus-glow.dp1 {
+#custom-focus-glow.dp2 {
     min-width: 1800px;
     min-height: 150px;
     padding: 0px;
@@ -338,14 +338,14 @@ window#waybar.focus-glow-dp1 * {
     transition: opacity 0.2s ease-out;
 }
 
-#custom-focus-glow.dp1 {
+#custom-focus-glow.dp2 {
     min-width: 1480px;
     min-height: 136px;
 }
 
-/* Top-edge monitors (DP-3 landscape, DP-1 portrait): farthest-side feathered to 62% for zero hard bottom seam */
-#custom-focus-glow.dp3,
-#custom-focus-glow.dp1 {
+/* Top-edge monitors (DP-4 landscape, DP-2 portrait): farthest-side feathered to 62% for zero hard bottom seam */
+#custom-focus-glow.dp4,
+#custom-focus-glow.dp2 {
     background-position: 50% 0%, 36% 0%, 64% 0%, 50% 0%;
     background-image:
         linear-gradient(90deg, transparent 0%, #8839ef 22%, @accent 50%, #1e66f5 78%, transparent 100%),
@@ -354,8 +354,8 @@ window#waybar.focus-glow-dp1 * {
         radial-gradient(ellipse farthest-side at 50% 0%, rgba(24, 25, 38, 0.50) 0%, rgba(24, 25, 38, 0.18) 38%, transparent 66%);
 }
 
-#custom-focus-glow.dp3.day,
-#custom-focus-glow.dp1.day {
+#custom-focus-glow.dp4.day,
+#custom-focus-glow.dp2.day {
     background-image:
         linear-gradient(90deg, transparent 0%, #4c1d95 20%, #6d28d9 50%, #1e3a8a 80%, transparent 100%),
         radial-gradient(ellipse farthest-side at 50% 0%, rgba(91, 33, 182, 0.90) 0%, rgba(76, 29, 149, 0.38) 32%, transparent 62%),
@@ -363,8 +363,8 @@ window#waybar.focus-glow-dp1 * {
         radial-gradient(ellipse farthest-side at 50% 0%, rgba(17, 17, 27, 0.66) 0%, rgba(24, 25, 38, 0.26) 40%, transparent 66%);
 }
 
-/* Bottom-edge monitor (DP-2, top screen): always anchored at bottom (100%) */
-#custom-focus-glow.dp2 {
+/* Bottom-edge monitor (DP-3, top screen): always anchored at bottom (100%) */
+#custom-focus-glow.dp3 {
     background-position: 50% 100%, 36% 100%, 64% 100%, 50% 100%;
     background-image:
         linear-gradient(90deg, transparent 0%, #8839ef 22%, @accent 50%, #1e66f5 78%, transparent 100%),
@@ -373,7 +373,7 @@ window#waybar.focus-glow-dp1 * {
         radial-gradient(ellipse farthest-side at 50% 100%, rgba(24, 25, 38, 0.50) 0%, rgba(24, 25, 38, 0.18) 38%, transparent 66%);
 }
 
-#custom-focus-glow.dp2.day {
+#custom-focus-glow.dp3.day {
     background-image:
         linear-gradient(90deg, transparent 0%, #4c1d95 20%, #6d28d9 50%, #1e3a8a 80%, transparent 100%),
         radial-gradient(ellipse farthest-side at 50% 100%, rgba(91, 33, 182, 0.90) 0%, rgba(76, 29, 149, 0.38) 32%, transparent 62%),
@@ -382,17 +382,17 @@ window#waybar.focus-glow-dp1 * {
 }
 
 /* Active (Caps held): fast 0.2s fade-in and stay on until Caps is released */
+#custom-focus-glow.dp4.active,
 #custom-focus-glow.dp3.active,
-#custom-focus-glow.dp2.active,
-#custom-focus-glow.dp1.active {
+#custom-focus-glow.dp2.active {
     opacity: 1;
     transition: opacity 0.2s ease-out;
 }
 
 /* Decay (Caps released): smooth gradual 1.2s fade-out with no position snap */
+#custom-focus-glow.dp4.decay,
 #custom-focus-glow.dp3.decay,
-#custom-focus-glow.dp2.decay,
-#custom-focus-glow.dp1.decay {
+#custom-focus-glow.dp2.decay {
     opacity: 0;
     transition: opacity 1.2s ease-in-out;
 }
